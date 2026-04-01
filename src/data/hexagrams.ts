@@ -67,8 +67,19 @@ export const KING_WEN_SEQUENCE: Record<string, number> = {
   "7,0": 11, "7,1": 19, "7,2": 36, "7,3": 24, "7,4": 46, "7,5": 7,  "7,6": 15, "7,7": 2,
 };
 
-// Placeholder for Task 3
-export const HEXAGRAM_DATA: HexagramData[] = [];
+// --- 64 Hexagram Data (split across 4 files) ---
+
+import { HEXAGRAMS_01_16 } from "./hexagrams-01-16";
+import { HEXAGRAMS_17_32 } from "./hexagrams-17-32";
+import { HEXAGRAMS_33_48 } from "./hexagrams-33-48";
+import { HEXAGRAMS_49_64 } from "./hexagrams-49-64";
+
+export const HEXAGRAM_DATA: HexagramData[] = [
+  ...HEXAGRAMS_01_16,
+  ...HEXAGRAMS_17_32,
+  ...HEXAGRAMS_33_48,
+  ...HEXAGRAMS_49_64,
+];
 
 export function getHexagramData(kingWenNumber: number): HexagramData | undefined {
   return HEXAGRAM_DATA.find((h) => h.number === kingWenNumber);
