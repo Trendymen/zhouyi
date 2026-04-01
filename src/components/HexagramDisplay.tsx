@@ -1,7 +1,7 @@
 "use client";
 
-import type { LineValue } from "@/data/hexagrams";
 import { isMovingLine } from "@/lib/divination";
+import type { LineValue } from "@/data/hexagrams";
 
 interface HexagramDisplayProps {
   lines: LineValue[];
